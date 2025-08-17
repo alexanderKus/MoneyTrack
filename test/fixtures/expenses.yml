@@ -3,7 +3,17 @@
 one:
   title: MyString
   amount: 9.99
+  category: "food"
+  user: one
 
 two:
   title: MyString
   amount: 9.99
+  category: "food"
+  user: one
+
+three:
+  title: MyString
+  amount: 9.99
+  category: "food"
+  user: two

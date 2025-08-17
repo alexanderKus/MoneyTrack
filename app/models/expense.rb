@@ -3,4 +3,5 @@ class Expense < ApplicationRecord
     food: 0,
     housing: 1
   }
+  belongs_to :user
 end
