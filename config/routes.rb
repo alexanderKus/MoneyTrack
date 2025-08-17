@@ -14,5 +14,5 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # TODO: set correct root
-  root "expenses#index"
+  root "home#index"
 end
