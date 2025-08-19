@@ -9,6 +9,7 @@ class ExpensesController < ApplicationController
   # GET /expenses/monthly
   def monthly
     @expenses = Current.user.expenses.all
+    @expense = Expense.new
   end
 
   # GET /expenses/1 or /expenses/1.json
@@ -27,6 +28,7 @@ class ExpensesController < ApplicationController
   # POST /expenses or /expenses.json
   def create
     @expense = Expense.new(expense_params)
+    @expense.user_id = Current.user.id
 
     respond_to do |format|
       if @expense.save
