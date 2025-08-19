@@ -6,6 +6,11 @@ class ExpensesController < ApplicationController
     @expenses = Current.user.expenses.all
   end
 
+  # GET /expenses/monthly
+  def monthly
+    @expenses = Current.user.expenses.all
+  end
+
   # GET /expenses/1 or /expenses/1.json
   def show
   end
@@ -60,7 +65,7 @@ class ExpensesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_expense
-      @expense = Expense.find(params.expect(:id))
+      @expense = Current.user.expenses.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.
