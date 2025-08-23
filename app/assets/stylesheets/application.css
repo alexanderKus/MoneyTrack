@@ -8,3 +8,8 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+#overviewChart {
+  width: 500px;
+  height: 500px;
+}

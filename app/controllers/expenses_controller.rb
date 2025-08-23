@@ -1,15 +1,30 @@
 class ExpensesController < ApplicationController
   before_action :set_expense, only: %i[ show edit update destroy ]
+  CATEGORIES = [ "food", "housing", "clothing", "hobby", "activities", "medicine", "street_food", "gifts", "subscriptions" ]
 
   # GET /expenses or /expenses.json
   def index
     @expenses = Current.user.expenses.all
+    @grouped_expenses = @expenses.group_by { |e| e[:category] }
+    @food_expenses = get_sum_of_expenses_of_given_category("food")
+    @housing_expenses = get_sum_of_expenses_of_given_category("housing")
+    @clothing_expenses = get_sum_of_expenses_of_given_category("clothing")
+    @hobby_expenses = get_sum_of_expenses_of_given_category("hobby")
+    @activities_expenses = get_sum_of_expenses_of_given_category("activities")
+    @medicine_expenses = get_sum_of_expenses_of_given_category("medicine")
+    @street_food_expenses = get_sum_of_expenses_of_given_category("street_food")
+    @gifts_expenses = get_sum_of_expenses_of_given_category("gifts")
+    @subscriptions_expenses = get_sum_of_expenses_of_given_category("subscriptions")
+
+    # TODO: use it instead of repeating yourself in view
+    @categories = ExpensesController::CATEGORIES
   end
 
   # GET /expenses/monthly
   def monthly
     @expenses = Current.user.expenses.all
     @expense = Expense.new
+    @categories = ExpensesController::CATEGORIES
   end
 
   # GET /expenses/1 or /expenses/1.json
@@ -73,5 +88,9 @@ class ExpensesController < ApplicationController
     # Only allow a list of trusted parameters through.
     def expense_params
       params.expect(expense: [ :title, :amount, :category ])
+    end
+
+    def get_sum_of_expenses_of_given_category(name)
+      @expenses.where(category: name).sum(&:amount)
     end
 end
