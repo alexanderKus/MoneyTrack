@@ -22,8 +22,8 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <nav class="flex items-center justify-between p-4">
+  <body class="flex flex-col h-screen">
+    <nav class="flex items-center justify-between p-4 bg-gray-900 text-white">
       <!-- Left buttons -->
       <div class="flex space-x-4">
         <%= button_to "Overview", expenses_path, method: :get, class: "px-4 py-2 rounded" %>
@@ -46,7 +46,7 @@
       </div>
     </nav>
 
-    <main>
+    <main class="flex-1 bg-gray-50 p-6 overflow-auto">
       <%= yield %>
     </main>
   </body>
