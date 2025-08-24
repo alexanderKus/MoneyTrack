@@ -1,10 +1,15 @@
+<% content_for :title, "Show Expense" %>
+
 <p style="color: green"><%= notice %></p>
 
-<%= render @expense %>
-
-<div>
-  <%= link_to "Edit this expense", edit_expense_path(@expense) %> |
-  <%= link_to "Back to expenses", expenses_path %>
-
-  <%= button_to "Destroy this expense", @expense, method: :delete %>
+<div class="flex flex-col h-screen items-center">
+  <%= render @expense %>
+  <div class="flex space-x-3">
+    <%= link_to "Edit", edit_expense_path(@expense),
+      class: "bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition" %>
+    <%= link_to "Back", monthly_expenses_path,
+      class: "bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition" %>
+    <%= button_to "Delete", @expense, method: :delete,
+      class: "bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition" %>
+  </div>
 </div>

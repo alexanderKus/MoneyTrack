@@ -1,17 +1,23 @@
-<div id="<%= dom_id expense %>">
-  <p>
-    <strong>Title:</strong>
-    <%= expense.title %>
-  </p>
+<div id="<%= dom_id expense %>" 
+     class="bg-white border border-gray-200 shadow-sm p-6 mb-4 hover:shadow-md transition w-100 mx-auto ">
+  
+  <h2 class="text-lg font-semibold text-gray-900 mb-3">
+    <p class="flex justify-between">
+      <span class="font-medium text-gray-500">Title:</span>
+      <span class="font-semibold text-gray-900"><%= expense.title %></span>
+      
+    </p>
+  </h2>
 
-  <p>
-    <strong>Amount:</strong>
-    <%= expense.amount %>
-  </p>
+  <div class="space-y-2 text-gray-700">
+    <p class="flex justify-between">
+      <span class="font-medium text-gray-500">Amount:</span>
+      <span class="text-gray-900">$<%= number_with_precision(expense.amount, precision: 2) %></span>
+    </p>
 
-  <p>
-    <strong>Category:</strong>
-    <%= expense.category %>
-  </p>
-
+    <p class="flex justify-between">
+      <span class="font-medium text-gray-500">Category:</span>
+      <span class="text-gray-800"><%= expense.category %></span>
+    </p>
+  </div>
 </div>

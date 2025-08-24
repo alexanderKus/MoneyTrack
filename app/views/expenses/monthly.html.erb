@@ -5,17 +5,85 @@
   <div class="px-8 py-4 text-5xl">
     Monthly Overview
   </div>
-  <div class="flex-1 flex items-center justify-center">
-    <div id="expenses" class="px-8 py-4">
-      <% @expenses.each do |expense| %>
-        <%= render expense %>
-        <p>
-          <%= link_to "Show this expense", expense %>
-        </p>
-      <% end %>
+  <div class="flex-1 flex flex-col xl:flex-row items-center justify-center">
+    <div>
+      <canvas id="monthlyChart"></canvas>
     </div>
-    <div class="px-8 py-4">
-      <%= render "form", expense: @expense %>
+    <div class="px-4">
+      <div class="py-4">
+        <%= render "form", expense: @expense %>
+      </div>
+      <div class="overflow-x-auto pt-10">
+        <table class="min-w-full border-collapse border">
+          <thead>
+            <tr class="bg-black text-white">
+              <th class="px-4 py-2 text-left">No.</th>
+              <th class="px-4 py-2 min-w-50 text-right">Title</th>
+              <th class="px-4 py-2 min-w-50 text-right">Category</th>
+              <th class="px-4 py-2 min-w-50 text-right">Amount</th>
+              <th class="px-4 py-2 min-w-10 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @expenses.each_with_index do |expense, index| %>
+              <tr class="<%= index.even? ? 'bg-gray-100' : 'bg-white' %> hover:bg-gray-200">
+                <td class="border px-4 py-2"><%= index + 1 %>.</td>
+                <td class="border px-4 py-2 text-right"><%= expense.title %></td>
+                <td class="border px-4 py-2 text-right"><%= expense.category %></td>
+                <td class="border px-4 py-2 text-right">$<%= number_with_precision(expense.amount, precision: 2) %></td>
+                <td class="border px-4 py-2 text-right"><%= link_to "Show", expense %> <%= link_to "Edit", edit_expense_path(expense) %></td>
+              </tr>
+            <% end %>
+            <tr class="hover:bg-gray-200">
+              <td class="border px-4 py-2"></td>
+              <td class="border px-4 py-2 text-right">Total</td>
+              <td class="border px-4 py-2 text-right">-</td>
+              <td class="border px-4 py-2 text-right">$<%= number_with_precision(@expenses.sum(&:amount), precision: 2) %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>
+
+<script type="module">
+  import Chart from "chart.js/auto";
+
+  const ctx = document.getElementById('monthlyChart').getContext('2d');
+
+  const data = {
+    labels: [ 
+      "food",
+      "housing",
+      "clothing",
+      "hobby",
+      "activities",
+      "medicine",
+      "street_food",
+      "gifts",
+      "subscriptions"
+    ],
+    datasets: [{
+      label: "Monthly spending chart",
+      data: [
+        <%= @food_expenses %>,
+        <%= @housing_expenses %>,
+        <%= @clothing_expenses %>,
+        <%= @hobby_expenses %>,
+        <%= @activities_expenses %>,
+        <%= @medicine_expenses %>,
+        <%= @street_food_expenses %>,
+        <%= @gifts_expenses %>,
+        <%= @subscriptions_expenses %>,
+      ],
+    }]
+  };
+
+  const config = {
+    type: 'bar',
+    data: data,
+  };
+
+  new Chart(ctx, config);
+</script>

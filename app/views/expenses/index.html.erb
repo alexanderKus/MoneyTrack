@@ -42,6 +42,7 @@
 
   const ctx = document.getElementById('overviewChart').getContext('2d');
 
+  // TODO: set color for each category, so they do not overlap
   const data = {
     labels: [ 
       "food",
@@ -55,10 +56,10 @@
       "subscriptions"
     ],
     datasets: [{
-      label: "My First Dataset",
+      label: "Overview spending chart",
       data: [
-        <%= @housing_expenses %>,
         <%= @food_expenses %>,
+        <%= @housing_expenses %>,
         <%= @clothing_expenses %>,
         <%= @hobby_expenses %>,
         <%= @activities_expenses %>,

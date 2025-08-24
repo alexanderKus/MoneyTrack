@@ -9,7 +9,7 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
-#overviewChart {
+#overviewChart, #monthlyChart {
   width: 500px;
   height: 500px;
 }

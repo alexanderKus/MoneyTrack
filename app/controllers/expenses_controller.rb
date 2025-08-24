@@ -22,7 +22,18 @@ class ExpensesController < ApplicationController
 
   # GET /expenses/monthly
   def monthly
-    @expenses = Current.user.expenses.all
+    @expenses = Current.user.expenses.where(created_at: Time.current.beginning_of_month..Time.current.end_of_month).order(created_at: :desc)
+    @grouped_expenses = @expenses.group_by { |e| e[:category] }
+    @food_expenses = get_sum_of_expenses_of_given_category("food")
+    @housing_expenses = get_sum_of_expenses_of_given_category("housing")
+    @clothing_expenses = get_sum_of_expenses_of_given_category("clothing")
+    @hobby_expenses = get_sum_of_expenses_of_given_category("hobby")
+    @activities_expenses = get_sum_of_expenses_of_given_category("activities")
+    @medicine_expenses = get_sum_of_expenses_of_given_category("medicine")
+    @street_food_expenses = get_sum_of_expenses_of_given_category("street_food")
+    @gifts_expenses = get_sum_of_expenses_of_given_category("gifts")
+    @subscriptions_expenses = get_sum_of_expenses_of_given_category("subscriptions")
+
     @expense = Expense.new
     @categories = ExpensesController::CATEGORIES
   end
@@ -38,6 +49,7 @@ class ExpensesController < ApplicationController
 
   # GET /expenses/1/edit
   def edit
+    @categories = ExpensesController::CATEGORIES
   end
 
   # POST /expenses or /expenses.json

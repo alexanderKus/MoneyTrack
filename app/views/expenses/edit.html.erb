@@ -1,12 +1,13 @@
 <% content_for :title, "Editing expense" %>
 
-<h1>Editing expense</h1>
-
-<%= render "form", expense: @expense %>
-
-<br>
-
-<div>
-  <%= link_to "Show this expense", @expense %> |
-  <%= link_to "Back to expenses", expenses_path %>
+<div class="flex flex-col h-screen items-center">
+  <div>
+    <%= render "formedit", expense: @expense %>
+  </div>
+  <div class="flex space-x-3">
+    <%= link_to "Show", @expense,
+      class: "bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition" %>
+    <%= link_to "Back", monthly_expenses_path,
+      class: "bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition" %>
+  </div>
 </div>
