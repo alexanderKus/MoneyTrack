@@ -1,6 +1,5 @@
 class ExpensesController < ApplicationController
   before_action :set_expense, only: %i[ show edit update destroy ]
-  CATEGORIES = [ "food", "housing", "clothing", "hobby", "activities", "medicine", "street_food", "gifts", "subscriptions" ]
 
   # GET /expenses or /expenses.json
   def index
@@ -17,7 +16,7 @@ class ExpensesController < ApplicationController
     @subscriptions_expenses = get_sum_of_expenses_of_given_category("subscriptions")
 
     # TODO: use it instead of repeating yourself in view
-    @categories = ExpensesController::CATEGORIES
+    @categories = ExpensesHelper::CATEGORIES
   end
 
   # GET /expenses/monthly
@@ -35,7 +34,7 @@ class ExpensesController < ApplicationController
     @subscriptions_expenses = get_sum_of_expenses_of_given_category("subscriptions")
 
     @expense = Expense.new
-    @categories = ExpensesController::CATEGORIES
+    @categories = ExpensesHelper::CATEGORIES
   end
 
   # GET /expenses/1 or /expenses/1.json
@@ -49,7 +48,7 @@ class ExpensesController < ApplicationController
 
   # GET /expenses/1/edit
   def edit
-    @categories = ExpensesController::CATEGORIES
+    @categories = ExpensesHelper::CATEGORIES
   end
 
   # POST /expenses or /expenses.json

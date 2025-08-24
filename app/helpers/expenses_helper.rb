@@ -1,2 +1,3 @@
 module ExpensesHelper
+  CATEGORIES = [ "food", "housing", "clothing", "hobby", "activities", "medicine", "street_food", "gifts", "subscriptions" ]
 end
