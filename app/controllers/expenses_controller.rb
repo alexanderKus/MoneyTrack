@@ -37,6 +37,9 @@ class ExpensesController < ApplicationController
     @categories = ExpensesHelper::CATEGORIES
   end
 
+  def trends
+  end
+
   # GET /expenses/1 or /expenses/1.json
   def show
   end

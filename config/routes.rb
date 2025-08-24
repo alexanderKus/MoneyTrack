@@ -1,9 +1,10 @@
 Rails.application.routes.draw do
   resource :session
   resources :passwords, param: :token
-  resources :expenses do 
+  resources :expenses do
     collection do
       get :monthly
+      get :trends
     end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

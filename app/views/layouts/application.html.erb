@@ -28,7 +28,7 @@
       <div class="flex space-x-4">
         <%= button_to "Overview", expenses_path, method: :get, class: "px-4 py-2 rounded" %>
         <%= button_to "Monthly", monthly_expenses_path, method: :get, class: "px-4 py-2 rounded" %>
-        <button class="px-4 py-2 rounded">Trends</button>
+        <%= button_to "Trends", trends_expenses_path, method: :get, class: "px-4 py-2 rounded" %>
       </div>
 
       <!-- Right button -->
