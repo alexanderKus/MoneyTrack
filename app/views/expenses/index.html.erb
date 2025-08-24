@@ -41,20 +41,11 @@
   import Chart from "chart.js/auto";
 
   const ctx = document.getElementById('overviewChart').getContext('2d');
+  const categories = <%= raw @categories.to_json %>;
 
   // TODO: set color for each category, so they do not overlap
   const data = {
-    labels: [ 
-      "food",
-      "housing",
-      "clothing",
-      "hobby",
-      "activities",
-      "medicine",
-      "street_food",
-      "gifts",
-      "subscriptions"
-    ],
+    labels: categories,
     datasets: [{
       label: "Overview spending chart",
       data: [
