@@ -38,6 +38,15 @@ class ExpensesController < ApplicationController
   end
 
   def trends
+    # TODO: instead of 12, get min of 12 and difference of months between now and first expense
+    @expenses = Current.user.expenses.monthly_spending_by_category(12)
+    @months = @expenses.values.first.keys
+    @datasets = @expenses.map do |category, data|
+      {
+        label: category,
+        data: data.values
+      }
+    end
   end
 
   # GET /expenses/1 or /expenses/1.json

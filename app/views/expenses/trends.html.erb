@@ -1,1 +1,30 @@
 <% content_for :title, "Trends" %>
+
+<div class="flex flex-col h-screen items-center">
+  <div class="px-8 py-4 text-5xl">
+    All Time Overview
+  </div>
+  <div class="flex">
+    <canvas id="trendsChart"></canvas>
+  </div>
+</div>
+
+<script type="module">
+  import Chart from "chart.js/auto";
+
+  const ctx = document.getElementById('trendsChart').getContext('2d');
+  const months = <%= raw @months.to_json %>;
+  const datasets = <%= raw @datasets.to_json %>;
+
+  const data = {
+    labels: months,
+    datasets: datasets,
+  };
+
+  const config = {
+    type: 'line',
+    data: data,
+  };
+
+  new Chart(ctx, config);
+</script>
