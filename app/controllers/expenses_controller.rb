@@ -3,7 +3,6 @@ class ExpensesController < ApplicationController
 
   # GET /expenses or /expenses.json
   def index
-    @categories = ExpensesHelper::CATEGORIES
     @total = Current.user.expenses.all.sum(&:amount)
     @expenses = Current.user.expenses.get_expenses_sum_up_by_category()
     @expenses_amount = @expenses.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
@@ -12,7 +11,6 @@ class ExpensesController < ApplicationController
   # GET /expenses/monthly
   def monthly
     @expense = Expense.new
-    @categories = ExpensesHelper::CATEGORIES
     @total = Current.user.expenses.all.sum(&:amount)
     @expenses = Current.user.expenses.where(created_at: Time.current.beginning_of_month..Time.current.end_of_month).order(created_at: :desc)
     @expense2 = Current.user.expenses.get_monthly_expenses_sum_up_by_category()

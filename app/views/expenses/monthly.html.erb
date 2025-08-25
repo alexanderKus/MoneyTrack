@@ -51,7 +51,7 @@
   import Chart from "chart.js/auto";
 
   const ctx = document.getElementById('monthlyChart').getContext('2d');
-  const categories = <%= raw @categories.to_json %>;
+  const categories = <%= raw ExpensesHelper::CATEGORIES.to_json %>;
   const numbers = <%= raw @expenses_amount.to_json %>;
 
   const data = {
