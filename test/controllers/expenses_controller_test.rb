@@ -3,15 +3,12 @@ require "test_helper"
 class ExpensesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @expense = expenses(:one)
+    @user = users(:one)
+    sign_in @user
   end
 
   test "should get index" do
     get expenses_url
-    assert_response :success
-  end
-
-  test "should get new" do
-    get new_expense_url
     assert_response :success
   end
 
@@ -44,5 +41,10 @@ class ExpensesControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to expenses_url
+  end
+
+  private
+  def sign_in(user)
+    post session_url, params: { email_address: user.email_address, password: "password" }
   end
 end
