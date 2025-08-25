@@ -3,43 +3,25 @@ class ExpensesController < ApplicationController
 
   # GET /expenses or /expenses.json
   def index
-    @expenses = Current.user.expenses.all
-    @grouped_expenses = @expenses.group_by { |e| e[:category] }
-    @food_expenses = get_sum_of_expenses_of_given_category("food")
-    @housing_expenses = get_sum_of_expenses_of_given_category("housing")
-    @clothing_expenses = get_sum_of_expenses_of_given_category("clothing")
-    @hobby_expenses = get_sum_of_expenses_of_given_category("hobby")
-    @activities_expenses = get_sum_of_expenses_of_given_category("activities")
-    @medicine_expenses = get_sum_of_expenses_of_given_category("medicine")
-    @street_food_expenses = get_sum_of_expenses_of_given_category("street_food")
-    @gifts_expenses = get_sum_of_expenses_of_given_category("gifts")
-    @subscriptions_expenses = get_sum_of_expenses_of_given_category("subscriptions")
-
-    # TODO: use it instead of repeating yourself in view
     @categories = ExpensesHelper::CATEGORIES
+    @total = Current.user.expenses.all.sum(&:amount)
+    @expenses = Current.user.expenses.get_expenses_sum_up_by_category()
+    @expenses_amount = @expenses.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
   end
 
   # GET /expenses/monthly
   def monthly
-    @expenses = Current.user.expenses.where(created_at: Time.current.beginning_of_month..Time.current.end_of_month).order(created_at: :desc)
-    @grouped_expenses = @expenses.group_by { |e| e[:category] }
-    @food_expenses = get_sum_of_expenses_of_given_category("food")
-    @housing_expenses = get_sum_of_expenses_of_given_category("housing")
-    @clothing_expenses = get_sum_of_expenses_of_given_category("clothing")
-    @hobby_expenses = get_sum_of_expenses_of_given_category("hobby")
-    @activities_expenses = get_sum_of_expenses_of_given_category("activities")
-    @medicine_expenses = get_sum_of_expenses_of_given_category("medicine")
-    @street_food_expenses = get_sum_of_expenses_of_given_category("street_food")
-    @gifts_expenses = get_sum_of_expenses_of_given_category("gifts")
-    @subscriptions_expenses = get_sum_of_expenses_of_given_category("subscriptions")
-
     @expense = Expense.new
     @categories = ExpensesHelper::CATEGORIES
+    @total = Current.user.expenses.all.sum(&:amount)
+    @expenses = Current.user.expenses.where(created_at: Time.current.beginning_of_month..Time.current.end_of_month).order(created_at: :desc)
+    @expense2 = Current.user.expenses.get_monthly_expenses_sum_up_by_category()
+    @expenses_amount = @expense2.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
   end
 
   def trends
     # TODO: instead of 12, get min of 12 and difference of months between now and first expense
-    @expenses = Current.user.expenses.monthly_spending_by_category(12)
+    @expenses = Current.user.expenses.get_trends(12)
     @months = @expenses.values.first.keys
     @datasets = @expenses.map do |category, data|
       {

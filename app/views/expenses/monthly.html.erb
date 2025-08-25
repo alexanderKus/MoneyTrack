@@ -38,7 +38,7 @@
               <td class="border px-4 py-2"></td>
               <td class="border px-4 py-2 text-right">Total</td>
               <td class="border px-4 py-2 text-right">-</td>
-              <td class="border px-4 py-2 text-right">$<%= number_with_precision(@expenses.sum(&:amount), precision: 2) %></td>
+              <td class="border px-4 py-2 text-right">$<%= number_with_precision(@total, precision: 2) %></td>
             </tr>
           </tbody>
         </table>
@@ -52,22 +52,13 @@
 
   const ctx = document.getElementById('monthlyChart').getContext('2d');
   const categories = <%= raw @categories.to_json %>;
+  const numbers = <%= raw @expenses_amount.to_json %>;
 
   const data = {
     labels: categories,
     datasets: [{
       label: "Monthly spending chart",
-      data: [
-        <%= @food_expenses %>,
-        <%= @housing_expenses %>,
-        <%= @clothing_expenses %>,
-        <%= @hobby_expenses %>,
-        <%= @activities_expenses %>,
-        <%= @medicine_expenses %>,
-        <%= @street_food_expenses %>,
-        <%= @gifts_expenses %>,
-        <%= @subscriptions_expenses %>,
-      ],
+      data: numbers,
     }]
   };
 

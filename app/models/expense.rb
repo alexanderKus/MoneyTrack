@@ -12,7 +12,23 @@ class Expense < ApplicationRecord
   }
   belongs_to :user
 
-  def self.monthly_spending_by_category(months_back = 12)
+  def self.get_expenses_sum_up_by_category
+    result = {}
+    Expense.categories.each do |name, value|
+      result[name] = Expense.where(category: name)
+    end
+    result
+  end
+
+  def self.get_monthly_expenses_sum_up_by_category
+    result = {}
+    Expense.categories.each do |name, value|
+      result[name] = Expense.where(created_at: Time.current.beginning_of_month..Time.current.end_of_month).where(category: name).order(created_at: :desc)
+    end
+    result
+  end
+
+  def self.get_trends(months_back = 12)
     # Generate last n months
     months = (0...months_back).map { |i| (Time.current - i.months).beginning_of_month }.reverse
 
