@@ -53,11 +53,6 @@ class ExpensesController < ApplicationController
   def show
   end
 
-  # GET /expenses/new
-  def new
-    @expense = Expense.new
-  end
-
   # GET /expenses/1/edit
   def edit
     @categories = ExpensesHelper::CATEGORIES
