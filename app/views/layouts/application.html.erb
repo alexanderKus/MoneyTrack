@@ -37,7 +37,7 @@
       <!-- Right button -->
       <div>
         <div class="px-4 py-2 rounded hover:bg-gray-300">
-          <% if Current.user %>
+          <% if authenticated? %>
             <%= button_to "Logout", session_path, method: :delete %>
           <% else %>
             <%= button_to "Login", new_session_path, method: :get %>
