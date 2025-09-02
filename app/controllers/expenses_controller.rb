@@ -11,8 +11,8 @@ class ExpensesController < ApplicationController
   # GET /expenses/monthly
   def monthly
     offset = params[:offset].to_i
-    @from = Date.today.beginning_of_month << offset
-    @to = Date.today.end_of_month << offset
+    @from = (Date.today << offset).beginning_of_month
+    @to = (Date.today << offset).end_of_month
     @expense = Expense.new
     @expenses = Current.user.expenses.where(created_at: @from..@to).order(created_at: :desc)
     @total = @expenses.sum(&:amount)
