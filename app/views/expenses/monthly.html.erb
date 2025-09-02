@@ -13,7 +13,12 @@
       <div class="py-4">
         <%= render "form", expense: @expense %>
       </div>
-      <div class="overflow-x-auto pt-10">
+      <div class="flex justify-between">
+        <%= link_to "Prev", monthly_expenses_path(:offset => params[:offset].to_i + 1), class: "border border-gray-900 px-5 py-2 rounded-lg hover:bg-gray-700 transition" %>
+        <%= link_to "Current", monthly_expenses_path(:offset => 0), class: "border border-gray-900 px-5 py-2 rounded-lg hover:bg-gray-700 transition" %>
+        <%= link_to "Next", monthly_expenses_path(:offset => [ 0, params[:offset].to_i - 1 ].max), class: "border border-gray-900 px-5 py-2 rounded-lg hover:bg-gray-700 transition" %>
+      </div>
+      <div class="overflow-x-auto pt-4">
         <table class="min-w-full border-collapse border">
           <thead>
             <tr class="bg-black text-white">

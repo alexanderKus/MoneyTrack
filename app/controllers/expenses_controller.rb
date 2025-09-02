@@ -10,11 +10,13 @@ class ExpensesController < ApplicationController
 
   # GET /expenses/monthly
   def monthly
+    offset = params[:offset].to_i
+    @from = Date.today.beginning_of_month << offset
+    @to = Date.today.end_of_month << offset
     @expense = Expense.new
-    @total = Current.user.expenses.all.sum(&:amount)
-    @expenses = Current.user.expenses.where(created_at: Time.current.beginning_of_month..Time.current.end_of_month).order(created_at: :desc)
-    @expense2 = Current.user.expenses.get_monthly_expenses_sum_up_by_category()
-    @expenses_amount = @expense2.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
+    @expenses = Current.user.expenses.where(created_at: @from..@to).order(created_at: :desc)
+    @total = @expenses.sum(&:amount)
+   @expenses_amount = Current.user.expenses.get_monthly_expenses_sum_up_by_category.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
   end
 
   def trends
