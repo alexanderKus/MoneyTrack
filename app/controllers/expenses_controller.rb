@@ -6,6 +6,7 @@ class ExpensesController < ApplicationController
     @total = Current.user.expenses.all.sum(&:amount)
     @expenses = Current.user.expenses.get_expenses_sum_up_by_category()
     @expenses_amount = @expenses.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
+    @empty = @expenses_amount.all? { |x| x == 0 }
   end
 
   # GET /expenses/monthly

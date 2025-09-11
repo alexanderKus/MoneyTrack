@@ -6,9 +6,13 @@
     All Time Overview
   </div>
   <div class="flex-1 flex flex-col lg:flex-row items-center justify-center">
+    <% if @empty%>
+      <div class="p-3 ">Your chart will appear once you enter some spending.</div>
+    <% else %>
     <div>
       <canvas id="overviewChart"></canvas>
     </div>
+  <% end %>
     <div class="overflow-x-auto pt-10">
       <table class="min-w-full border-collapse border">
         <thead>
