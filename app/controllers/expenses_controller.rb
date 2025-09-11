@@ -17,18 +17,20 @@ class ExpensesController < ApplicationController
     @expense = Expense.new
     @expenses = Current.user.expenses.where(created_at: @from..@to).order(created_at: :desc)
     @total = @expenses.sum(&:amount)
-   @expenses_amount = Current.user.expenses.get_monthly_expenses_sum_up_by_category.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
+    @expenses_amount = Current.user.expenses.get_monthly_expenses_sum_up_by_category.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
   end
 
   def trends
     # TODO: instead of 12, get min of 12 and difference of months between now and first expense
     @expenses = Current.user.expenses.get_trends(12)
-    @months = @expenses.values.first.keys
-    @datasets = @expenses.map do |category, data|
-      {
-        label: category,
-        data: data.values
-      }
+    if @expenses.any?
+      @months = @expenses.values.first.keys
+      @datasets = @expenses.map do |category, data|
+        {
+          label: category,
+          data: data.values
+        }
+      end
     end
   end
 
