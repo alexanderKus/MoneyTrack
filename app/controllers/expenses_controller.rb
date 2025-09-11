@@ -31,6 +31,9 @@ class ExpensesController < ApplicationController
           data: data.values
         }
       end
+    else
+      @months = []
+      @datasets = []
     end
   end
 

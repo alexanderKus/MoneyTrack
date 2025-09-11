@@ -5,7 +5,11 @@
     Last 12 Months Trends
   </div>
   <div class="flex">
-    <canvas id="trendsChart"></canvas>
+    <% if not @expenses.any?%>
+      <div class="p-3 ">Your trends chart will appear once you enter some spending.</div>
+    <% else %>
+      <canvas id="trendsChart"></canvas>
+    <% end %>
   </div>
 </div>
 
