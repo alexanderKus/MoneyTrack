@@ -8,7 +8,9 @@ class Expense < ApplicationRecord
     medicine: 5,
     street_food: 6,
     gifts: 7,
-    subscriptions: 8
+    subscriptions: 8,
+    vacation: 9,
+    beauty: 10
   }
   belongs_to :user
 
