@@ -20,10 +20,12 @@ class Expense < ApplicationRecord
     result
   end
 
-  def self.get_monthly_expenses_sum_up_by_category
+  def self.get_monthly_expenses_sum_up_by_category(offset = 0)
     result = {}
+    from = (Date.today << offset).beginning_of_month
+    to = (Date.today << offset).end_of_month
     Expense.categories.each do |name, value|
-      result[name] = Expense.where(created_at: Time.current.beginning_of_month..Time.current.end_of_month).where(category: name).order(created_at: :desc)
+      result[name] = Expense.where(created_at: from.beginning_of_month..to.end_of_month).where(category: name).order(created_at: :desc)
     end
     result
   end

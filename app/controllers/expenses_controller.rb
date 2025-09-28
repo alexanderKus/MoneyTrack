@@ -17,7 +17,7 @@ class ExpensesController < ApplicationController
     @expense = Expense.new
     @expenses = Current.user.expenses.where(created_at: @from..@to).order(created_at: :desc)
     @total = @expenses.sum(&:amount)
-    @expenses_amount = Current.user.expenses.get_monthly_expenses_sum_up_by_category.values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
+    @expenses_amount = Current.user.expenses.get_monthly_expenses_sum_up_by_category(offset).values.map { |expenses| expenses.sum { |e| e.amount }.to_f }
   end
 
   def trends
